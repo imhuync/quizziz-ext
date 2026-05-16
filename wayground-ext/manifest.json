@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Studocu Downloader",
+  "version": "1.0",
+  "description": "Download PDF files from Studocu.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.wayground.com/*",
+    "*://*.quizizz.com/*",
+    "https://api.shineshop.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.wayground.com/*",
+        "*://*.quizizz.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js"
+      ],
+      "matches": [
+        "*://*.wayground.com/*",
+        "*://*.quizizz.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
